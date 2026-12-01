@@ -8,7 +8,6 @@ test_that("BBTm.ties produces results within tolerance", {
     diag(diag(prior.var)^-0.5)
   n.objects <- nrow(darEsSalaam$adjacencyMatrix)
   darTiedModel <- BBTm.ties(
-    n.objects = n.objects,
     outcome = darEsSalaam$comparisons$outcome,
     item1 = darEsSalaam$comparisons$subward1,
     item2 = darEsSalaam$comparisons$subward2,
