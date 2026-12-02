@@ -12,13 +12,21 @@
 #' @param ylab The text to use for the y-axis label.
 #' @param quality_label A vector of three custom labels to use instead of numbers on the quality axis.
 #' @param ... other arguments passed to `plot`
+#' @return A data frame of the plotted values, with columns:
+#' \describe{
+#' \item{item}{The item labels.}
+#' \item{mean}{The posterior mean of the quality parameter estimates.}
+#' \item{lowerCI}{The lower limit of the 95% credible interval.}
+#' \item{upperCI}{The upper limit of the 95% credible interval.}
+#' }
+#' Rows are labelled by the parameter name (e.g. `lambda[1]`) and in
+#' ascending order of the posterior means.
 #' @export
 #' @importFrom graphics axis mtext par segments
 #' @importFrom stats quantile median
 #' @examples
 #'
-#' players <- wimbledon$players$name
-#'
+#' # Fit a Bradley_Terry model to the `wimbledon` data
 #' wimbledonModel <- BBTm(
 #'   outcome = wimbledon$matches$outcome,
 #'   item2 = wimbledon$matches$loser,
@@ -29,7 +37,10 @@
 #'   n.iter = 200
 #' )
 #'
-#' plot_qualities(model_output = wimbledonModel, item_names = players)
+#' # Plot the posterior means of the player strengths, saving the plotted values
+#' players <- wimbledon$players$name
+#' p <- plot_qualities(model_output = wimbledonModel, item_names = players)
+#' head(p)
 plot_qualities <- function(
   model_output,
   item_names,
