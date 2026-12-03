@@ -21,6 +21,7 @@ Description: A suite of functions that allow a full, fast, and efficient Bayesia
              Prior assumptions about the model parameters can be encoded through a multivariate normal prior distribution. 
              Inference is performed using a latent variable representation of the model. 
 License: GPL (>= 3)
+Language: en-GB
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

@@ -79,7 +79,7 @@ distribution on the item quality parameters can be specified.
 If \code{item.prior.var} is omitted, independent and identical
 N(0, 1^2) prior distributions are placed on each object quality parameter.
 
-If \code{lambda.initial} is ommitted, it is set to a vector of zeroes.
+If \code{lambda.initial} is omitted, it is set to a vector of zeroes.
 }
 \examples{
 if (requireNamespace("expm", quietly = TRUE)){

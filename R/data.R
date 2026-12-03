@@ -49,7 +49,7 @@
 #'
 #'
 #' The outcomes of all 127 men's singles matches in the 2019
-#' Wimbledon champtionship.
+#' Wimbledon championship.
 #'
 #'
 #' @docType data
@@ -58,7 +58,7 @@
 #' @format A list containing a dataframe with the  outcomes of the matches and a dataframe
 #' describing the players.
 #' \describe{
-#'   \item{matches}{Each row of the matchs dataframe corresponds to a match. The columns are:
+#'   \item{matches}{Each row of the matches dataframe corresponds to a match. The columns are:
 #'     \describe{
 #'       \item{winner}{The `id` of the winner of the match.}
 #'       \item{loser}{The `id` of the loser of the match.}

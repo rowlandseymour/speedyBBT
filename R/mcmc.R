@@ -37,7 +37,7 @@
 #' @details If `item.prior.var` is omitted, independent and identical
 #' N(0, 1^2) prior distributions are placed on each object quality parameter.
 #'
-#' If `lambda.initial` is ommitted, it is set to a vector of zeroes.
+#' If `lambda.initial` is omitted, it is set to a vector of zeroes.
 #'
 #'
 #' @return  An ["mcmc"][coda::mcmc] object containing samples from the posterior distribution.

@@ -8,7 +8,7 @@ introducing changes to the function arguments of the model-fitting functions
 
 * Model-fitting functions have deprecated the `player1`, `player2`,
   and `player.prior.var` in favour of `item1`, `item2`, and `item.prior.var` in line with 
-  web interface comparitive judgment tool.
+  web interface comparative judgment tool.
 * Model-fitting functions now accept arguments `n.thin` and `burn.in`,
  specifying the thinning rate and burn-in interval for MCMC sampling, respectively.
 * Model-fitting functions now accept `verbose` argument that allows disabling the progress bar.
