@@ -2,7 +2,6 @@
 
 export(BBTm)
 export(BBTm.ties)
-export(BBTm.with.formula)
 export(comparisons_to_matrix)
 export(parameter)
 export(plot_qualities)

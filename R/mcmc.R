@@ -600,6 +600,7 @@ BBTm.ties <- function(
 #'
 #' @keywords internal
 #'
+#' @rdname BBTm.no.formula
 BBTm.no.formula <- function(
   outcome,
   item1,
@@ -850,7 +851,7 @@ BBTm.no.formula <- function(
 #'
 #' @keywords internal
 #'
-#' @export
+#' @rdname BBTm.with.formula
 #'
 BBTm.with.formula <- function(
   outcome,
