@@ -22,19 +22,19 @@ fit using a Bayesian Bradley-Terry model.
 }
 \examples{
 
-prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
-prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
-
-# Fit model
-# Using `n.iter = 3, burn.in = 0` to reduce runtime
-# - you should use more iterations for reliable posterior estimates
-forcedMarriageModel <- speedyBBTm(
-  outcome = rep(1, length(forcedMarriage$comparisons$win)),
-  item1 = forcedMarriage$comparisons$win,
-  item2 = forcedMarriage$comparisons$lost,
-  item.prior.var = prior.var, n.iter = 3, burn.in = 0
-)
-
-parameter(forcedMarriageModel, "lambda", c(10, 20, 30, 40))
-parameter(forcedMarriageModel, "alpha.sq")
+if (requireNamespace("expm", quietly = TRUE)){
+  prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
+  prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
+  # Fit model
+  # Using `n.iter = 3, burn.in = 0` to reduce runtime
+  # - you should use more iterations for reliable posterior estimates
+  forcedMarriageModel <- speedyBBTm(
+    outcome = rep(1, length(forcedMarriage$comparisons$win)),
+    item1 = forcedMarriage$comparisons$win,
+    item2 = forcedMarriage$comparisons$lost,
+    item.prior.var = prior.var, n.iter = 3, burn.in = 0
+  )
+  parameter(forcedMarriageModel, "lambda", c(10, 20, 30, 40))
+  parameter(forcedMarriageModel, "alpha.sq")
+}
 }

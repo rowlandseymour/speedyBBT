@@ -79,31 +79,31 @@ distribution on the item quality parameters can be specified.
 If \code{item.prior.var} is omitted, independent and identical
 N(0, 1^2) prior distributions are placed on each object quality parameter.
 
-If \code{lambda.initial} is ommitted, it is set to a vector of zeroes.
+If \code{lambda.initial} is omitted, it is set to a vector of zeroes.
 }
 \examples{
-\donttest{
-########################################
-## Forced Marriage in Nottinghamshire ##
-########################################
-# Construct covariance matrix based on spatial information
-prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
-prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
+if (requireNamespace("expm", quietly = TRUE)){
+  ########################################
+  ## Forced Marriage in Nottinghamshire ##
+  ########################################
+  # Construct covariance matrix based on spatial information
+  prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
+  prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
 
-# Fit model
-# Using `n.iter = 3` here to reduce runtime, you will need more
-# iterations for inference.
-forcedMarriageModel <- speedyBBTm(
-  outcome = rep(1, length(forcedMarriage$comparisons$win)),
-  item1 = forcedMarriage$comparisons$win,
-  item2 = forcedMarriage$comparisons$lost,
-  item.prior.var = prior.var, n.iter = 3, burn.in = 0
-)
+  # Fit model
+  # Using `n.iter = 3` here to reduce runtime, you will need more
+  # iterations for inference.
+  forcedMarriageModel <- speedyBBTm(
+    outcome = rep(1, length(forcedMarriage$comparisons$win)),
+    item1 = forcedMarriage$comparisons$win,
+    item2 = forcedMarriage$comparisons$lost,
+    item.prior.var = prior.var, n.iter = 3, burn.in = 0
+  )
 
-# Plot results
+  # Plot results
 
-plot(forcedMarriageModel[, "lambda[1]"],
-  xlab = "Iteration", ylab = expression(lambda[i])
-)
+  plot(forcedMarriageModel[, "lambda[1]"],
+       xlab = "Iteration", ylab = expression(lambda[i])
+  )
 }
 }

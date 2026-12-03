@@ -1,3 +1,7 @@
+<!-- QUALITY_BADGE_START -->
+[![Software quality](https://img.shields.io/badge/FAIRness-41%25-orange "score: 41% | passed: 17 | failed: 24 | errors: 1")](https://github.com/rowlandseymour/speedyBBT/blob/main/RSFC_REPORT.md)
+<!-- QUALITY_BADGE_END -->
+
 ---
 output: github_document
 ---
@@ -17,9 +21,9 @@ knitr::opts_chunk$set(
 # speedyBBT <img src="man/figures/logo.png" align="right" />
 
 <!-- badges: start -->
-
 [![R-CMD-check](https://github.com/rowlandseymour/speedyBBT/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rowlandseymour/speedyBBT/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/rowlandseymour/speedyBBT/graph/badge.svg)](https://app.codecov.io/gh/rowlandseymour/speedyBBT)
+[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 <!-- badges: end -->
 
 ## Overview
@@ -67,7 +71,12 @@ head(forcedMarriage$comparisons)
 
 
 # Construct covariance matrix
-expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+if (requireNamespace("expm", quietly = TRUE)){
+  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+} else {
+  e <- eigen(forcedMarriage$adjacencyMatrix)
+  expA <- e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
 prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
 # Fit model
@@ -124,7 +133,7 @@ segments(
 ## References
 
 -  [J. Jiang, J. Marsh, and R. G. Seymour. 2026. A reduced basis decomposition approach to efficient data collection in pairwise comparison studies. Computational Statistics.](https://doi.org/10.1007/s00180-026-01737-3)
--  [R. G. Seymour, A. Nyarko-Agyei, H. R. McCabe,K. Severn,D.Sirl, T. Kypraios, A. Taylor. 2025. Comparative Judgement Modeling to Map Forced Marriage at Local Levels. Annals of Applied Statistics](doi.org/10.1214/24-AOAS1966).
+-  [R. G. Seymour, A. Nyarko-Agyei, H. R. McCabe,K. Severn,D.Sirl, T. Kypraios, A. Taylor. 2025. Comparative Judgement Modeling to Map Forced Marriage at Local Levels. Annals of Applied Statistics](https://doi.org/10.1214/24-AOAS1966).
 -   [R. G. Seymour, D. Sirl, S. Preston, and J. Goulding. 2023. Multi-Level Spatial Comparative Judgement Models to Map Deprivation. Proceedings of the Joint Statistical Meeting 2023.](https://zenodo.org/records/8314257)
 -   [R. G. Seymour, D. Sirl, S. Preston,\|. L. Dryden, B. Perrat, M. J. A. Ellis, and J. Goulding. 2022. The Bayesian Spatial Bradley-Terry model: Urban deprivation modelling in Tanzania. Journal of the Royal Statistical Society: C. 71 (2).](https://doi.org/10.1111/rssc.12532)
 

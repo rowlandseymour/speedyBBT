@@ -1,7 +1,13 @@
+# use R version of expm::expm - good enough for testing
+expm <- function(X){
+  e <- eigen(X)
+  e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
+
 test_that("speedyBBTm produces results within tolerance", {
   # Construct covariance matrix
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   # Fit model
@@ -43,7 +49,7 @@ test_that("speedyBBTm produces results within tolerance", {
 
 test_that("speedyBBTm produces an error if n.iter is less than the burn.in period", {
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   # Fit model
@@ -63,7 +69,7 @@ test_that("speedyBBTm produces an error if n.iter is less than the burn.in perio
 test_that("speedyBBTm produces a warning but still runs when a deprecated argument is used", {
   # Construct covariance matrix
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   # Fit model
@@ -132,7 +138,7 @@ test_that("BBTm produces results within tolerance when advantage = TRUE and hype
 
 test_that("BBTm produces a warning but still runs when the player1 deprecated argument is used", {
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   expect_warning(
@@ -150,7 +156,7 @@ test_that("BBTm produces a warning but still runs when the player1 deprecated ar
 
 test_that("BBTm produces a warning but still runs when the player2 deprecated argument is used", {
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   expect_warning(
@@ -168,7 +174,7 @@ test_that("BBTm produces a warning but still runs when the player2 deprecated ar
 
 test_that("BBTm produces a warning but still runs when the player.prior.var deprecated argument is used", {
   set.seed(905)
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   expect_warning(
@@ -306,7 +312,7 @@ test_that("BBTm.no.formula produces results within tolerance", {
   # Fit model
   set.seed(332)
   # Construct covariance matrix
-  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+  expA <- expm(forcedMarriage$adjacencyMatrix)
   prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
   # Fit model
@@ -341,7 +347,7 @@ test_that("BBTm.no.formula produces results within tolerance", {
 test_that("BBTm.no.formula without advantage and hyperparameter=FALSE produces results within tolerance", {
   mod_run <- function() {
     set.seed(42)
-    expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+    expA <- expm(forcedMarriage$adjacencyMatrix)
     prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
     model <- BBTm.no.formula(
@@ -369,7 +375,7 @@ test_that("BBTm.no.formula without advantage and hyperparameter=FALSE produces r
 test_that("BBTm.no.formula with advantage and hyperparameter=FALSE produces results within tolerance", {
   mod_run <- function() {
     set.seed(42)
-    expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+    expA <- expm(forcedMarriage$adjacencyMatrix)
     prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
     advantage <- rep(1, length(forcedMarriage$comparisons$win))
 
@@ -399,7 +405,7 @@ test_that("BBTm.no.formula with advantage and hyperparameter=FALSE produces resu
 test_that("BBTm.no.formula with advantage and hyperparameter=TRUE produces results within tolerance", {
   mod_run <- function() {
     set.seed(42)
-    expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+    expA <- expm(forcedMarriage$adjacencyMatrix)
     prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
     advantage <- rep(1, length(forcedMarriage$comparisons$win))
 
@@ -431,7 +437,7 @@ test_that("BBTm.ties produces expected output from two iterations", {
   # Fit model
   mod_run <- function() {
     set.seed(123)
-    prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+    prior.var <- expm(darEsSalaam$adjacencyMatrix)
     prior.var <- diag(diag(prior.var)^-0.5) %*%
       prior.var %*%
       diag(diag(prior.var)^-0.5)
@@ -463,7 +469,7 @@ test_that("BBTm.ties produces expected output from two iterations", {
 })
 
 test_that("BBTm.ties produces an error when n.iter < burn.in", {
-  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- expm(darEsSalaam$adjacencyMatrix)
   prior.var <- diag(diag(prior.var)^-0.5) %*%
     prior.var %*%
     diag(diag(prior.var)^-0.5)
@@ -485,7 +491,7 @@ test_that("BBTm.ties produces an error when n.iter < burn.in", {
 
 test_that("BBTm.ties produces a warning but still runs when a deprecated argument player1 is used", {
   set.seed(123)
-  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- expm(darEsSalaam$adjacencyMatrix)
   prior.var <- diag(diag(prior.var)^-0.5) %*%
     prior.var %*%
     diag(diag(prior.var)^-0.5)
@@ -510,7 +516,7 @@ test_that("BBTm.ties produces a warning but still runs when a deprecated argumen
 test_that("BBTM.ties produces a warning but still runs when you use deprecated argument player2", {
   # Construct covariance matrix
   set.seed(123)
-  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- expm(darEsSalaam$adjacencyMatrix)
   prior.var <- diag(diag(prior.var)^-0.5) %*%
     prior.var %*%
     diag(diag(prior.var)^-0.5)
@@ -534,7 +540,7 @@ test_that("BBTM.ties produces a warning but still runs when you use deprecated a
 test_that("BBTM.ties produces a warning but still runs when you use deprecated argument player.prior.var", {
   # Construct covariance matrix
   set.seed(123)
-  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- expm(darEsSalaam$adjacencyMatrix)
   prior.var <- diag(diag(prior.var)^-0.5) %*%
     prior.var %*%
     diag(diag(prior.var)^-0.5)
@@ -561,7 +567,7 @@ test_that("BBTm.ties produces expected output from two iterations when hyperpara
 
   mod_run <- function() {
     set.seed(123)
-    prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+    prior.var <- expm(darEsSalaam$adjacencyMatrix)
     prior.var <- diag(diag(prior.var)^-0.5) %*%
       prior.var %*%
       diag(diag(prior.var)^-0.5)
