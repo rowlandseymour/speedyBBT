@@ -93,33 +93,32 @@ N(0, 5^2) prior distributions are placed on each object quality parameter.
 If \code{lambda.initial} is omitted, it is set to a vector of zeroes.
 }
 \examples{
-############################################
-## Deprivation in Dar es Salaam, Tanzania ##
-## Seymour et al (2022)                   ##
-############################################
-# Construct covariance matrix based on spatial informartion
-prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
-prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
 
-
-# Fit BT model with ties
-# Using `n.iter = 2` here to reduce model runtime, you will need
-# a larger number of iterations for valid inference.
-darTiedModel <- BBTm.ties(
-  outcome = darEsSalaam$comparisons$outcome,
-  item1 = darEsSalaam$comparisons$subward1,
-  item2 = darEsSalaam$comparisons$subward2,
-  item.prior.var = prior.var,
-  hyperparameter = TRUE,
-  rw.sd = 0.005, n.iter = 2, burn.in = 0, verbose = FALSE
-)
-
-# Get posterior means
-darTiedModelLambda <- parameter(darTiedModel, "lambda") -
-  colMeans(parameter(darTiedModel, "lambda"))
-lambda.mean <- rowMeans(darTiedModelLambda)
-
-# Generate trace plots
-plot(lambda.mean)
-plot(parameter(darTiedModel, "theta"), type = "l")
+if (requireNamespace("expm", quietly = TRUE)){
+  ############################################
+  ## Deprivation in Dar es Salaam, Tanzania ##
+  ## Seymour et al (2022)                   ##
+  ############################################
+  # Construct covariance matrix based on spatial informartion
+  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- diag(diag(prior.var)^-0.5) \%*\% prior.var \%*\% diag(diag(prior.var)^-0.5)
+  # Fit BT model with ties
+  # Using `n.iter = 2` here to reduce model runtime, you will need
+  # a larger number of iterations for valid inference.
+  darTiedModel <- BBTm.ties(
+    outcome = darEsSalaam$comparisons$outcome,
+    item1 = darEsSalaam$comparisons$subward1,
+    item2 = darEsSalaam$comparisons$subward2,
+    item.prior.var = prior.var,
+    hyperparameter = TRUE,
+    rw.sd = 0.005, n.iter = 2, burn.in = 0, verbose = FALSE
+  )
+  # Get posterior means
+  darTiedModelLambda <- parameter(darTiedModel, "lambda") -
+    colMeans(parameter(darTiedModel, "lambda"))
+  lambda.mean <- rowMeans(darTiedModelLambda)
+  # Generate trace plots
+  plot(lambda.mean)
+  plot(parameter(darTiedModel, "theta"), type = "l")
+}
 }

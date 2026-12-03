@@ -1,8 +1,14 @@
+# use R version of expm::expm - good enough for testing
+expm <- function(X){
+  e <- eigen(X)
+  e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
+
 test_that("BBTm.ties produces results within tolerance", {
   # Construct covariance matrix
   # Fit model
 
-  prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+  prior.var <- expm(darEsSalaam$adjacencyMatrix)
   prior.var <- diag(diag(prior.var)^-0.5) %*%
     prior.var %*%
     diag(diag(prior.var)^-0.5)

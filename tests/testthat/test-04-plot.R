@@ -1,3 +1,5 @@
+skip_if_not_installed("vdiffr")
+
 test_that("plot_abilities creates expected plot", {
   set.seed("234")
   items <- wimbledon$players$name
