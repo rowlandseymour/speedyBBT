@@ -16,14 +16,14 @@ Source:
 [`inst/CITATION`](https://github.com/rowlandseymour/speedyBBT/blob/main/inst/CITATION)
 
 Seymour R, Stawitz C, Turner H (????). *speedyBBT: Efficient Bayesian
-Inference for the Bradley–Terry Model*. R package version 1.0.0.9000,
-<https://www.rowlandseymour.com/speedyBBT>.
+Inference for the Bradley–Terry Model*. R package version 2.0.0,
+<https://www.rowlandseymour.com/speedyBBT/>.
 
     @Manual{,
       title = {speedyBBT: Efficient Bayesian Inference for the Bradley--Terry Model},
       author = {Rowland Seymour and Christine Stawitz and Heather Turner},
-      note = {R package version 1.0.0.9000},
-      url = {https://www.rowlandseymour.com/speedyBBT},
+      note = {R package version 2.0.0},
+      url = {https://www.rowlandseymour.com/speedyBBT/},
     }
 
 Seymour RG, Nyarko-Agyei A, McCabe H, Severn K, Sirl D, Kypraios T,

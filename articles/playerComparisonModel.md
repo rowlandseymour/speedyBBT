@@ -21,7 +21,7 @@ which are combined with the parameter vector \\\beta = (\beta_1, \ldots,
 \\\lambda_i = x_i^T\beta\\. Examples of this include spatial studies,
 where you might have demographic information for each area, or for
 sports data, where each item might have covariates describing their
-charecteristics.
+characteristics.
 
 The variable \\a_k \in \mathbb{R}\\ describes the comparison specific
 effect for comparison \\k\\. One common comparison specific effect is a
@@ -104,7 +104,7 @@ wimbledonModelComparisonMeans
 
 The posterior mean for the effect of a match being in the second week is
 around 6. You can also use the MCMC samples to investigate functions of
-the posterior distirbution. For example, you can compute the probability
+the posterior distribution. For example, you can compute the probability
 Djokovic beat Nadal by running
 
 ``` r
@@ -144,7 +144,7 @@ geweke.diag(parameter(wimbledonModel, "beta"))
 
 You can also investigate the model outputs visually using the `plot`
 function in `coda` or `bayesplot`. This example shows the estimated
-abilities of playes 10, 20, 30, and 40 from the
+abilities of players 10, 20, 30, and 40 from the
 [`mcmc_dens()`](https://mc-stan.org/bayesplot/reference/MCMC-distributions.html)
 function to create density plots of the MCMC samples. For more
 information, see the [**bayesplot** package

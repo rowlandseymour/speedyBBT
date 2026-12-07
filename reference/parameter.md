@@ -32,35 +32,27 @@ A vector containing the draws of the parameter.
 
 ``` r
 
-prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
-prior.var <- diag(diag(prior.var)^-0.5) %*% prior.var %*% diag(diag(prior.var)^-0.5)
-
-# Fit model
-# Using `n.iter = 3, burn.in = 0` to reduce runtime
-# - you should use more iterations for reliable posterior estimates
-forcedMarriageModel <- speedyBBTm(
-  outcome = rep(1, length(forcedMarriage$comparisons$win)),
-  item1 = forcedMarriage$comparisons$win,
-  item2 = forcedMarriage$comparisons$lost,
-  item.prior.var = prior.var, n.iter = 3, burn.in = 0
-)
-
-parameter(forcedMarriageModel, "lambda", c(10, 20, 30, 40))
-#> Markov Chain Monte Carlo (MCMC) output:
-#> Start = 1 
-#> End = 3 
-#> Thinning interval = 1 
-#>       lambda[10] lambda[20]   lambda[30] lambda[40]
-#> [1,] -0.04308484 0.03583124  0.005005878 0.03808586
-#> [2,] -0.08989272 0.09774010 -0.039271672 0.09039862
-#> [3,] -0.06606301 0.17611285 -0.010403523 0.09373349
-parameter(forcedMarriageModel, "alpha.sq")
+if (requireNamespace("expm", quietly = TRUE)){
+  prior.var <- expm::expm(forcedMarriage$adjacencyMatrix)
+  prior.var <- diag(diag(prior.var)^-0.5) %*% prior.var %*% diag(diag(prior.var)^-0.5)
+  # Fit model
+  # Using `n.iter = 3, burn.in = 0` to reduce runtime
+  # - you should use more iterations for reliable posterior estimates
+  forcedMarriageModel <- speedyBBTm(
+    outcome = rep(1, length(forcedMarriage$comparisons$win)),
+    item1 = forcedMarriage$comparisons$win,
+    item2 = forcedMarriage$comparisons$lost,
+    item.prior.var = prior.var, n.iter = 3, burn.in = 0
+  )
+  parameter(forcedMarriageModel, "lambda", c(10, 20, 30, 40))
+  parameter(forcedMarriageModel, "alpha.sq")
+}
 #> Markov Chain Monte Carlo (MCMC) output:
 #> Start = 1 
 #> End = 3 
 #> Thinning interval = 1 
 #>          alpha.sq
-#> [1,] 0.0002800973
-#> [2,] 0.0005409323
-#> [3,] 0.0011879260
+#> [1,] 0.0002914660
+#> [2,] 0.0007277792
+#> [3,] 0.0018185249
 ```

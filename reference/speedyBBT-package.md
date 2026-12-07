@@ -10,7 +10,7 @@ representation of the model.
 
 Useful links:
 
-- <https://www.rowlandseymour.com/speedyBBT>
+- <https://www.rowlandseymour.com/speedyBBT/>
 
 - <https://github.com/rowlandseymour/speedyBBT>
 

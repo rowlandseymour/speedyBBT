@@ -20,7 +20,7 @@ comparisons_to_matrix(n.objects, comparisons)
   An N x 2 data frame, where N is the number of comparisons. Each row
   should correspond to a judgment. The first column is the winning
   object, the second column is the more losing object. The areas should
-  be labeled from 1 to n.objects.
+  be labelled from 1 to n.objects.
 
 ## Value
 

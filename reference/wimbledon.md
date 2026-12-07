@@ -1,7 +1,7 @@
 # Wimbledon Men's Singles Championship 2019
 
 The outcomes of all 127 men's singles matches in the 2019 Wimbledon
-champtionship.
+championship.
 
 ## Usage
 
@@ -16,7 +16,7 @@ dataframe describing the players.
 
 - matches:
 
-  Each row of the matchs dataframe corresponds to a match. The columns
+  Each row of the matches dataframe corresponds to a match. The columns
   are:
 
   winner
@@ -60,4 +60,4 @@ dataframe describing the players.
 
 ## Source
 
-<http://tennis-data.co.uk/alldata.php>
+<https://tennis-data.co.uk/data.php>

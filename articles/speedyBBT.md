@@ -69,7 +69,12 @@ qualities.
 ``` r
 
 # Construct covariance matrix
-expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+if (requireNamespace("expm", quietly = TRUE)){
+  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+} else {
+  e <- eigen(forcedMarriage$adjacencyMatrix)
+  expA <- e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
 prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 ```
 

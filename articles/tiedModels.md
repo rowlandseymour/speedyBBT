@@ -74,7 +74,12 @@ the `Getting started with speedyBBT` vignette).
 
 ``` r
 
-prior.var <- expm::expm(darEsSalaam$adjacencyMatrix)
+if (requireNamespace("expm", quietly = TRUE)){
+  expA <- expm::expm(darEsSalaam$adjacencyMatrix)
+} else {
+  e <- eigen(darEsSalaam$adjacencyMatrix)
+  expA <- e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
 prior.var <- diag(diag(prior.var)^-0.5) %*%
   prior.var %*%
   diag(diag(prior.var)^-0.5)
