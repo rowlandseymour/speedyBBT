@@ -8,6 +8,8 @@
 [![R-CMD-check](https://github.com/rowlandseymour/speedyBBT/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rowlandseymour/speedyBBT/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/rowlandseymour/speedyBBT/graph/badge.svg)](https://app.codecov.io/gh/rowlandseymour/speedyBBT)
+[![Project Status:
+Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 <!-- badges: end -->
 
 ## Overview
@@ -57,55 +59,8 @@ Install the released version from CRAN:
 
 ``` r
 install.packages("speedyBBT")
-#devtools::install_github("rowlandseymour/speedyBBT", dependencies = TRUE) #for development version
-```
-
-## Usage
-
-The code chunks below show how to use the package to fit the Bradley--Terry model to a data set relating to forced marriage. Judges were shown pairs of wards and asked which had a higher rate of forced marriage. We can use the `speedyBBTm` function to draw samples for the full conditional distributions for the ward quality parameters. We place a multivariate normal prior distribution on the ward quality parameters. The covariance matrix of this prior distribution is constructed using a network representation of the wards in Nottinghamshire.
-
-``` r
-#View Data
-data("forcedMarriage", package = "speedyBBT")
-head(forcedMarriage$comparisons)
-
-
-#Construct covariance matrix
-expA  <- expm::expm(forcedMarriage$adjacencyMatrix)
-prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
-    
-#Fit model
-forcedMarriageModel <- speedyBBTm(outcome = rep(1, length(forcedMarriage$comparisons$win)),
-                                  item1 = forcedMarriage$comparisons$win, 
-                                  item2 = forcedMarriage$comparisons$lost, 
-                                  item.prior.var = prior.var)
-forcedMarriageModel$lambda  <- forcedMarriageModel$lambda - rowMeans(forcedMarriageModel$lambda)
-
-#View Trace Plots
-plot(forcedMarriageModel$lambda[, 10], type = 'l',
-     xlab = "Iteration", ylab = expression(lambda[10]))
-plot(forcedMarriageModel$lambda[, 20], type = 'l', 
-     xlab = "Iteration", ylab = expression(lambda[20]))
-plot(forcedMarriageModel$lambda[, 30], type = 'l', 
-     xlab = "Iteration", ylab = expression(lambda[30]))
-plot(forcedMarriageModel$lambda[, 40], type = 'l', 
-     xlab = "Iteration", ylab = expression(lambda[40]))
-
-plot(forcedMarriageModel$alpha.sq, type = 'l')
-
-#View Results
-forcedMarriageModelMeans <- colMeans(forcedMarriageModel$lambda[-c(1:50), ])
-forcedMarriageModelLowerCI <- apply(forcedMarriageModel$lambda[-c(1:50), ], 2, quantile, 0.025)
-forcedMarriageModelUpperCI <- apply(forcedMarriageModel$lambda[-c(1:50), ], 2, quantile, 0.975)
-forcedMarriageResults <- data.frame("ward" = forcedMarriage$wards$NAME,
-                                    "mean" = forcedMarriageModelMeans,
-                                    "lowerCI" = forcedMarriageModelLowerCI, 
-                                    "upperCI" = forcedMarriageModelUpperCI)
-forcedMarriageResults <- forcedMarriageResults[order(forcedMarriageResults$mean), ]
-
-plot(forcedMarriageResults$mean, xlab = "Ward", ylab = "Posterior Mean", ylim = c(-7.5, 7.5))
-segments(x0 = 1:nrow(forcedMarriageResults), y0 = forcedMarriageResults$lowerCI, 
-         y1 = forcedMarriageResults$upperCI)
+# for development version
+# devtools::install_github("rowlandseymour/speedyBBT", dependencies = TRUE)
 ```
 
 ## Usage
@@ -133,11 +88,17 @@ head(forcedMarriage$comparisons)
 
 
 # Construct covariance matrix
-expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+if (requireNamespace("expm", quietly = TRUE)){
+  expA <- expm::expm(forcedMarriage$adjacencyMatrix)
+} else {
+  e <- eigen(forcedMarriage$adjacencyMatrix)
+  expA <- e$vectors %*% diag(exp(e$values)) %*% solve(e$vectors)
+}
 prior.var <- diag(diag(expA)^-0.5) %*% expA %*% diag(diag(expA)^-0.5)
 
 # Fit model
 library(speedyBBT)
+set.seed(423)
 forcedMarriageModel <- speedyBBTm(
   outcome = rep(1, length(forcedMarriage$comparisons$win)),
   item1 = forcedMarriage$comparisons$win,
@@ -154,7 +115,7 @@ plot(lambda_centered[, 10],
 )
 ```
 
-<img src="man/figures/README-example-1.png" alt="" width="100%" />
+<img src="man/figures/README-example-1.svg" alt="" width="100%" />
 
 ``` r
 plot(lambda_centered[, 20],
@@ -163,7 +124,7 @@ plot(lambda_centered[, 20],
 )
 ```
 
-<img src="man/figures/README-example-2.png" alt="" width="100%" />
+<img src="man/figures/README-example-2.svg" alt="" width="100%" />
 
 ``` r
 plot(lambda_centered[, 30],
@@ -172,7 +133,7 @@ plot(lambda_centered[, 30],
 )
 ```
 
-<img src="man/figures/README-example-3.png" alt="" width="100%" />
+<img src="man/figures/README-example-3.svg" alt="" width="100%" />
 
 ``` r
 plot(lambda_centered[, 40],
@@ -181,14 +142,14 @@ plot(lambda_centered[, 40],
 )
 ```
 
-<img src="man/figures/README-example-4.png" alt="" width="100%" />
+<img src="man/figures/README-example-4.svg" alt="" width="100%" />
 
 ``` r
 
 plot(parameter(forcedMarriageModel, "alpha.sq"), type = "l")
 ```
 
-<img src="man/figures/README-example-5.png" alt="" width="100%" />
+<img src="man/figures/README-example-5.svg" alt="" width="100%" />
 
 ``` r
 
@@ -211,7 +172,7 @@ segments(
 )
 ```
 
-<img src="man/figures/README-example-6.png" alt="" width="100%" />
+<img src="man/figures/README-example-6.svg" alt="" width="100%" />
 
 ## References
 
@@ -222,7 +183,7 @@ segments(
 - [R. G. Seymour, A. Nyarko-Agyei, H. R. McCabe,K. Severn,D.Sirl, T.
   Kypraios, A. Taylor. 2025. Comparative Judgement Modeling to Map
   Forced Marriage at Local Levels. Annals of Applied
-  Statistics](doi.org/10.1214/24-AOAS1966).
+  Statistics](https://doi.org/10.1214/24-AOAS1966).
 - [R. G. Seymour, D. Sirl, S. Preston, and J. Goulding. 2023.
   Multi-Level Spatial Comparative Judgement Models to Map Deprivation.
   Proceedings of the Joint Statistical Meeting

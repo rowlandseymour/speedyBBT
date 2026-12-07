@@ -25,7 +25,7 @@ In some studies, there are covariates associated with each item or comparison. W
 
 $$\text{logit}(\pi_{ijk}) = (x_i - x_j)^T\beta + \kappa a_k.$$
 
-To account for item specific effects, item $i$ is associated with a set of $P$ explanatory variables $x_i = (x_{i1}, \ldots, x_{iP})$, which are combined with the parameter vector $\beta = (\beta_1, \ldots, \beta_P)$ through a linear predictor to give the quality of item $i$, $\lambda_i = x_i^T\beta$. Examples of this include spatial studies, where you might have demographic information for each area, or for sports data, where each item might have covariates describing their charecteristics. 
+To account for item specific effects, item $i$ is associated with a set of $P$ explanatory variables $x_i = (x_{i1}, \ldots, x_{iP})$, which are combined with the parameter vector $\beta = (\beta_1, \ldots, \beta_P)$ through a linear predictor to give the quality of item $i$, $\lambda_i = x_i^T\beta$. Examples of this include spatial studies, where you might have demographic information for each area, or for sports data, where each item might have covariates describing their characteristics. 
 
 The variable $a_k \in \mathbb{R}$ describes the comparison specific effect for comparison $k$. One common comparison specific effect is a home/away effect, for example in football leagues where the home team has an advantage. To allow for a home/away effect, we let $a_k = 1$ if item $i$ has the advantage in comparison $k$, $a_k = -1$ if item $j$ has the advantage, and $a_k = 0$ if neither item has an advantage.
 
@@ -81,7 +81,7 @@ wimbledonModelCovariateMeans
 wimbledonModelComparisonMeans <- mean(parameter(wimbledonModel, "kappa"))
 wimbledonModelComparisonMeans
 ```
-The posterior mean for the effect of a match being in the second week is around 6. You can also use the MCMC samples to investigate functions of the posterior distirbution. For example, you can compute the probability Djokovic beat Nadal by running
+The posterior mean for the effect of a match being in the second week is around 6. You can also use the MCMC samples to investigate functions of the posterior distribution. For example, you can compute the probability Djokovic beat Nadal by running
 
 ```{r}
 djokovic <- which(wimbledon$players == "Djokovic N")
@@ -96,7 +96,7 @@ effectiveSize(parameter(wimbledonModel, "beta"))
 geweke.diag(parameter(wimbledonModel, "beta"))
 ``` 
 
-You can also investigate the model outputs visually using the `plot` function in `coda` or `bayesplot`. This example shows the estimated abilities of playes 10, 20, 30, and 40 from the `mcmc_dens()` function to create density plots of the MCMC samples. For more information, see the [**bayesplot** package documentation](https://mc-stan.org/bayesplot/). 
+You can also investigate the model outputs visually using the `plot` function in `coda` or `bayesplot`. This example shows the estimated abilities of players 10, 20, 30, and 40 from the `mcmc_dens()` function to create density plots of the MCMC samples. For more information, see the [**bayesplot** package documentation](https://mc-stan.org/bayesplot/). 
 ```{r bayesplot_diagnostics, fig.width=8, fig.height=6, warning = FALSE, message = FALSE}
 if (requireNamespace("bayesplot", quietly = TRUE)) {
   # Install bayesplot if not already installed
