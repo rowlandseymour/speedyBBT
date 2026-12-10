@@ -13,7 +13,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/rowlandseymour/speedyBBT/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/rowlandseymour/speedyBBT/blob/v2.0.0/inst/CITATION)
 
 Seymour R, Stawitz C, Turner H (????). *speedyBBT: Efficient Bayesian
 Inference for the Bradley–Terry Model*. R package version 2.0.0,

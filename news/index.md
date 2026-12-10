@@ -2,6 +2,8 @@
 
 ## speedyBBT 2.0.0
 
+CRAN release: 2026-12-09
+
 This is a major release adding substantial new features, adding a
 `pkgdown` site, and introducing changes to the function arguments of the
 model-fitting functions ([`speedyBBTm()`](reference/speedyBBTm.md),
